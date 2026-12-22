@@ -13,3 +13,6 @@ Repository initialized with product brief and initial Plane research. No applica
 
 ## Next
 Trace Plane work item, cycle and assignment models through API and UI; verify review and GitHub integration behavior. Design and implement a minimal usable goal/task/review flow, add tests and document setup and evidence. Update this handoff after each batch.
+
+## Incremental logging rule
+After each meaningful work step, update the relevant Markdown record on chat/bala with what was actually done, evidence, results, blockers and next steps. Do not wait until the end of the session. Use docs/AUDIT.md for audit findings and docs/HANDOFF.md for current progress; keep both current before ending a session. This applies to every developer and AI agent. Do not report a write as successful until GitHub confirms it.
