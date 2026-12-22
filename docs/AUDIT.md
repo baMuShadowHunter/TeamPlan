@@ -13,3 +13,9 @@ Trace work item, cycle and assignment models through API and UI; verify review a
 
 ## TeamPlan decision
 Start with a small weekly goal/task/review workflow rather than cloning Plane. Verify license before reusing any code. No Plane code copied.
+
+## Session audit — 2026-12-22
+- Read README, PRODUCT, AUDIT and HANDOFF on chat/bala. Confirmed initial documentation only; no application implementation or tests were reviewed because none were present in the reviewed files.
+- Updated HANDOFF with mandatory end-of-session audit and reporting rules for all developers and AI sessions.
+- No runtime tests executed; full repository inventory and full Plane source audit remain unverified. No deployment or merge performed.
+- Next: inspect full repository tree, implement and test MVP, trace Plane workflows and update this record with evidence.
