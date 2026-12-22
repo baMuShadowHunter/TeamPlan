@@ -22,3 +22,6 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 
 ## Workflow test execution
 - Recreated the committed workflow module and test file in a local temporary directory and ran `node --test` on Node v22.16.0: 3 passed, 0 failed. This was not a full repository checkout or CI run. Next: build the goal/task UI and persistence; audit full repository and remaining requirements.
+
+## Planning batch
+- Added src/planning.mjs at b68deaa: goal creation, task assignment and progress transitions. In-memory model only; tests pending. Next: test planning rules and connect a usable interface.
