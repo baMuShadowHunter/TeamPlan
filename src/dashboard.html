@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TeamPlan</title>
+<style>body{font:16px system-ui;max-width:900px;margin:2rem auto;padding:0 1rem;background:#f5f7fa;color:#172033}section,article{background:white;border:1px solid #d5dbe5;border-radius:10px;padding:1rem;margin:1rem 0}input,select,button{font:inherit;padding:.45rem;margin:.2rem;max-width:95%}button{cursor:pointer}label{display:inline-block}small{color:#475569}h1,h2,h3{margin:.5rem 0}#error{color:#a21b1b;white-space:pre-wrap}</style>
+<h1>TeamPlan</h1><p>Local prototype — identity is self-declared. Do not expose publicly.</p>
+<section><h2>Weekly goal</h2><form id="goal"><input name="title" placeholder="Goal title" required><label>Start <input type="date" name="start" required></label><label>End <input type="date" name="end" required></label><input name="criteria" placeholder="Success criteria" required><button>Create goal</button></form></section>
+<p id="error" role="alert"></p><main id="goals"></main>
+<script>
+const el=id=>document.getElementById(id);
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+async function action(a){try{el('error').textContent='';const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});const data=await r.json();if(!r.ok)throw Error(data.error);render(data);return true}catch(e){el('error').textContent=e.message;return false}}
+function form(fields,button,submit){const f=document.createElement('form');for(const [name,placeholder] of fields){const i=document.createElement('input');i.name=name;i.placeholder=placeholder;i.required=true;f.append(i)}const b=node('button',button);f.append(b);f.onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(f)))};return f}
+function render(goals){el('goals').replaceChildren();for(const g of goals){const s=document.createElement('section');s.append(node('h2',g.title),node('small',g.start+' — '+g.end),node('p',g.criteria));
+s.append(form([['title','Task title'],['assignee','Assignee ID'],['priority','Priority: low/medium/high']], 'Add task',v=>action({...v,type:'task',goalId:g.id})));
+for(const t of g.tasks){const a=document.createElement('article');a.append(node('h3',t.title),node('p',t.assignee+' · '+t.priority+' · '+t.status),node('p','Blocker: '+(t.blocker||'None')),node('p','Evidence: '+(t.evidence||'None')));if(t.review)a.append(node('p','Review: '+t.review.by+' '+t.review.reason));
+const base={goalId:g.id,taskId:t.id};
+if(['todo','in_progress','changes_requested'].includes(t.status)){
+a.append(form([['actor','Your assignee ID'],['status','todo or in_progress'],['blocker','Blocker (or none)']],'Update progress',v=>action({...base,...v,type:'progress'})));
+a.append(form([['actor','Your assignee ID'],['evidence','Evidence / PR URL']],'Submit for review',v=>action({...base,...v,type:'submit'})));}
+if(t.status==='in_review'){
+a.append(form([['actor','Head ID']],'Approve',v=>action({...base,...v,type:'approve',role:'head'})));
+a.append(form([['actor','Head ID'],['reason','Changes required']],'Request changes',v=>action({...base,...v,type:'request_changes',role:'head'})));}
+s.append(a)}el('goals').append(s)}}
+el('goal').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget;if(await action({...Object.fromEntries(new FormData(f)),type:'goal'}))f.reset()};
+fetch('/api/goals').then(r=>r.json()).then(render).catch(e=>el('error').textContent=e.message);
+</script></html>
