@@ -22,3 +22,6 @@ Start with a small weekly goal/task/review workflow rather than cloning Plane. V
 
 ## Implementation audit — initial batch
 - Added src/workflow.mjs (b74ad6f) and test/workflow.test.mjs (d4aa764). Tests cover submission, evidence, assignee and head review rules; execution not yet verified. No UI, persistence, identity enforcement or deployment. Full inventory and Plane workflow trace remain pending.
+
+## Workflow test execution
+- Recreated the committed workflow module and test file in a local temporary directory and ran `node --test` on Node v22.16.0: 3 passed, 0 failed. This was not a full repository checkout or CI run. Next: build the goal/task UI and persistence; audit full repository and remaining requirements.
