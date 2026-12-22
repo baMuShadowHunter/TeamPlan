@@ -1,7 +1,12 @@
 // In-memory planning model. Caller supplies trusted actor identity.
+function validDate(s) {
+ if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+ const d=new Date(s+'T00:00:00.000Z');
+ return !Number.isNaN(d.getTime()) && d.toISOString().slice(0,10)===s;
+}
 export function createGoal({id,title,start,end,criteria}) {
  if (![id,title,start,end,criteria].every(v=>typeof v==='string' && v.trim())) throw new Error('All goal fields required');
- if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end) || start>end) throw new Error('Invalid date range');
+ if (!validDate(start) || !validDate(end) || start>end) throw new Error('Invalid date range');
  return {id,title,start,end,criteria,tasks:[]};
 }
 export function addTask(goal,{id,title,assignee,priority='medium'}) {
