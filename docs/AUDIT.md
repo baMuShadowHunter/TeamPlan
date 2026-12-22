@@ -25,3 +25,6 @@ Start with a small weekly goal/task/review workflow rather than cloning Plane. V
 
 ## Workflow test execution
 - Recreated the committed workflow module and test file in a local temporary directory and ran `node --test` on Node v22.16.0: 3 passed, 0 failed. This was not a full repository checkout or CI run. Next: build the goal/task UI and persistence; audit full repository and remaining requirements.
+
+## Planning model verification
+- Added planning tests at 0bc2fa3. Recreated planning module and tests locally from fetched GitHub content; Node v22.16.0: 3 passed, 0 failed. Not a full checkout or CI run. Date validation checks format and ordering only, not calendar validity. No UI or persistence yet. Next: improve validation and build interface.
