@@ -49,3 +49,7 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 - Read all three test files. They cover planning, pure workflow transitions and single-process JSON store; no HTTP or browser integration test in these files. Previous 8 passing tests were reconstructed locally, not rerun this batch.
 - UI task priority is a required free-text input despite model default; users must enter exactly low, medium or high. Goal/task creation has no head-only check in the inspected HTTP handler. Product brief requires head-created goals and manual PR references; current implementation does not enforce the former or store the latter. These are gaps, not verified production features.
 - Next: finish branch pagination and full tree inventory; verify HTTP/browser flow and add integration coverage; reconcile real team product requirements before selecting shared persistence and identity approach. Plane source workflow audit remains partial.
+
+## Foundation decision — 2026-12-22
+- User approved adopting the full Plane Community Edition as the TeamPlan foundation, not merely auditing it. PRODUCT.md updated at e975b0ae. No source import or adaptation yet.
+- Next: pin upstream commit, inventory and verify file-level licenses, import eligible full community source preserving notices and existing TeamPlan work, adapt to requirements, test and document. Work only on chat/bala; head merges.
