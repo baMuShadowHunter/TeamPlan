@@ -19,3 +19,6 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 
 ## Incremental progress
 - Added src/workflow.mjs at b74ad6f: initial pure submission/review transition rules. No persistence or authentication; actor role is a supplied value, not a security boundary. Tests and UI still pending. Next: add tests and run locally, then build usable flow.
+
+## Workflow test execution
+- Recreated the committed workflow module and test file in a local temporary directory and ran `node --test` on Node v22.16.0: 3 passed, 0 failed. This was not a full repository checkout or CI run. Next: build the goal/task UI and persistence; audit full repository and remaining requirements.
