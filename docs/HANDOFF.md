@@ -25,3 +25,6 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 
 ## Planning batch
 - Added src/planning.mjs at b68deaa: goal creation, task assignment and progress transitions. In-memory model only; tests pending. Next: test planning rules and connect a usable interface.
+
+## Planning model verification
+- Added planning tests at 0bc2fa3. Recreated planning module and tests locally from fetched GitHub content; Node v22.16.0: 3 passed, 0 failed. Not a full checkout or CI run. Date validation checks format and ordering only, not calendar validity. No UI or persistence yet. Next: improve validation and build interface.
