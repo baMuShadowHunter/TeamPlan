@@ -46,3 +46,8 @@ Start with a small weekly goal/task/review workflow rather than cloning Plane. V
 - Read all three test files. They cover planning, pure workflow transitions and single-process JSON store; no HTTP or browser integration test in these files. Previous 8 passing tests were reconstructed locally, not rerun this batch.
 - UI task priority is a required free-text input despite model default; users must enter exactly low, medium or high. Goal/task creation has no head-only check in the inspected HTTP handler. Product brief requires head-created goals and manual PR references; current implementation does not enforce the former or store the latter. These are gaps, not verified production features.
 - Next: finish branch pagination and full tree inventory; verify HTTP/browser flow and add integration coverage; reconcile real team product requirements before selecting shared persistence and identity approach. Plane source workflow audit remains partial.
+
+## Foundation decision — 2026-12-22
+- User approved adopting the full Plane Community Edition as the TeamPlan foundation. Updated PRODUCT.md in e975b0ae. No source import or adaptation yet.
+- Upstream preview contains LICENSE.txt and COPYRIGHT.txt; community is AGPL-3.0-only. Verify file-level terms before import: upstream issue #9595 reports a commercial header on apps/api/plane/utils/email.py. Preserve notices and resolve ambiguous terms; commercial-only code is out of scope.
+- Full upstream inventory, pinned commit, import and tests remain pending.
