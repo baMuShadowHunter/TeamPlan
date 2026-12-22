@@ -51,3 +51,7 @@ Start with a small weekly goal/task/review workflow rather than cloning Plane. V
 - User approved adopting the full Plane Community Edition as the TeamPlan foundation. Updated PRODUCT.md in e975b0ae. No source import or adaptation yet.
 - Upstream preview contains LICENSE.txt and COPYRIGHT.txt; community is AGPL-3.0-only. Verify file-level terms before import: upstream issue #9595 reports a commercial header on apps/api/plane/utils/email.py. Preserve notices and resolve ambiguous terms; commercial-only code is out of scope.
 - Full upstream inventory, pinned commit, import and tests remain pending.
+
+## Upstream baseline — 2026-12-22
+- Resolved Plane preview to commit 995d3e6ff89cfe9cf32e186e315a72d81544f040 via GitHub. Read LICENSE.txt and COPYRIGHT.txt at that commit; copyright identifies AGPL-3.0-only. File-level exceptions still need review.
+- Import remains pending: connector exposes individual file retrieval and Git tree creation but no complete upstream tree listing was available in the discovered tools. Need a full checkout/archive or complete tree inventory before claiming full import. No source import, tests or merge performed in this batch.
