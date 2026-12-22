@@ -18,3 +18,8 @@ test('assignee updates progress',()=>{
  assert.equal(updateProgress(t,{status:'in_progress',blocker:'Waiting'},{id:'a'}).blocker,'Waiting');
  assert.throws(()=>updateProgress(t,{status:'in_progress'},{id:'b'}));
 });
+
+test('reject nonexistent calendar dates',()=>{
+ assert.throws(()=>createGoal({...fields,start:'2026-02-30'}));
+ assert.throws(()=>createGoal({...fields,end:'2026-13-01'}));
+});
