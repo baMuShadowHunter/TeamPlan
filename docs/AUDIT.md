@@ -28,3 +28,6 @@ Start with a small weekly goal/task/review workflow rather than cloning Plane. V
 
 ## Planning model verification
 - Added planning tests at 0bc2fa3. Recreated planning module and tests locally from fetched GitHub content; Node v22.16.0: 3 passed, 0 failed. Not a full checkout or CI run. Date validation checks format and ordering only, not calendar validity. No UI or persistence yet. Next: improve validation and build interface.
+
+## Calendar validation follow-up
+- Fixed goal date validation to reject nonexistent calendar dates (68e806d); added tests (3ad34a3). Local reconstructed planning tests: 4 passed, 0 failed. Not CI. UI, persistence, integration and full audit remain pending.
