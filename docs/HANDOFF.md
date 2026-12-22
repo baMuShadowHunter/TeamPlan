@@ -53,3 +53,7 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 ## Foundation decision — 2026-12-22
 - User approved adopting the full Plane Community Edition as the TeamPlan foundation, not merely auditing it. PRODUCT.md updated at e975b0ae. No source import or adaptation yet.
 - Next: pin upstream commit, inventory and verify file-level licenses, import eligible full community source preserving notices and existing TeamPlan work, adapt to requirements, test and document. Work only on chat/bala; head merges.
+
+## Upstream baseline — 2026-12-22
+- Resolved Plane preview to commit 995d3e6ff89cfe9cf32e186e315a72d81544f040 via GitHub. Read LICENSE.txt and COPYRIGHT.txt at that commit; copyright identifies AGPL-3.0-only. File-level exceptions still need review.
+- Import remains pending: connector exposes individual file retrieval and Git tree creation but no complete upstream tree listing was available in the discovered tools. Need a full checkout/archive or complete tree inventory before claiming full import. No source import, tests or merge performed in this batch.
