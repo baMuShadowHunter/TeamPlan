@@ -10,4 +10,7 @@ Goal: weekly goals and tasks for a team, with head approval and GitHub PR refere
 - Track PR URLs and review state manually first; do not claim a PR is merged without confirmation.
 
 ## Non-goals
-No automatic merge, no copying Plane source, no production deployment without review.
+No automatic merge or production deployment without review.
+
+## Foundation decision (2026-12-22)
+Head-controlled TeamPlan development will use the full Plane Community Edition codebase as its foundation, adapted to TeamPlan requirements rather than a separate prototype. This supersedes the earlier no-copy decision. Preserve upstream attribution and applicable licenses; verify per-file terms before importing. Commercial-only code is out of scope. Import and adaptation are not yet completed.
