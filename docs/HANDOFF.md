@@ -34,3 +34,7 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 
 ## Local persistence batch
 - Added src/store.mjs (320383c): serialized single-process JSON file writes with atomic rename. Prototype only, not shared DB or multi-process safe. Next: tests and interface.
+
+## Dashboard and persistence prototype
+- Added src/store.mjs (320383c), test/store.test.mjs (637c1cc), src/server.mjs (4ff8bd1), src/dashboard.html (b45da7c). Local dashboard supports goal/task creation, progress, submission and review; JSON file persistence serialized within one process. Identity and head role are self-declared; not suitable for public or team deployment. No shared database or GitHub integration.
+- Reconstructed store and test locally; Node v22.16.0 store test passed (1/1). Server and browser flow not yet executed or verified. No full checkout, CI, deployment or merge. Next: integration test, setup documentation, review validation and full inventory.
