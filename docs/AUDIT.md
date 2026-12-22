@@ -19,3 +19,6 @@ Start with a small weekly goal/task/review workflow rather than cloning Plane. V
 - Updated HANDOFF with mandatory end-of-session audit and reporting rules for all developers and AI sessions.
 - No runtime tests executed; full repository inventory and full Plane source audit remain unverified. No deployment or merge performed.
 - Next: inspect full repository tree, implement and test MVP, trace Plane workflows and update this record with evidence.
+
+## Implementation audit — initial batch
+- Added src/workflow.mjs (b74ad6f) and test/workflow.test.mjs (d4aa764). Tests cover submission, evidence, assignee and head review rules; execution not yet verified. No UI, persistence, identity enforcement or deployment. Full inventory and Plane workflow trace remain pending.
