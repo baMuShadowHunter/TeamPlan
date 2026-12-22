@@ -16,3 +16,6 @@ Trace Plane work item, cycle and assignment models through API and UI; verify re
 
 ## Incremental logging rule
 After each meaningful work step, update the relevant Markdown record on chat/bala with what was actually done, evidence, results, blockers and next steps. Do not wait until the end of the session. Use docs/AUDIT.md for audit findings and docs/HANDOFF.md for current progress; keep both current before ending a session. This applies to every developer and AI agent. Do not report a write as successful until GitHub confirms it.
+
+## Incremental progress
+- Added src/workflow.mjs at b74ad6f: initial pure submission/review transition rules. No persistence or authentication; actor role is a supplied value, not a security boundary. Tests and UI still pending. Next: add tests and run locally, then build usable flow.
