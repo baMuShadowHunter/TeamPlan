@@ -31,3 +31,6 @@ After each meaningful work step, update the relevant Markdown record on chat/bal
 
 ## Calendar validation follow-up
 - Fixed goal date validation to reject nonexistent calendar dates (68e806d); added tests (3ad34a3). Local reconstructed planning tests: 4 passed, 0 failed. Not CI. UI, persistence, integration and full audit remain pending.
+
+## Local persistence batch
+- Added src/store.mjs (320383c): serialized single-process JSON file writes with atomic rename. Prototype only, not shared DB or multi-process safe. Next: tests and interface.
